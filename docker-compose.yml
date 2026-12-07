@@ -6,7 +6,7 @@ networks:
 
 services:
   sonaive:
-    image: quackerd/sonaive:latest
+    image: ghcr.io/quackerd/sonaive:latest
     ports:
       - 80:80/tcp # port 80 must be identity mapped for ACME challenges
       - 443:443/tcp # naiveproxy port
@@ -31,14 +31,14 @@ services:
       - ./data:/opt/sonaive/data:Z # contains logs, certs, etc.
 
   decoy:
-    image: quackerd/linux-docs:latest # full linux docs build with tarballs @ port 3000
+    image: ghcr.io/quackerd/linux-docs:latest # full linux docs build with tarballs @ port 3000
                                       # see https://git.quacker.org/d/linux-docs
     restart: unless-stopped
     networks:
       - brd-sonaive
 
   filter:
-    image: quackerd/singbox-filter:latest # singbox filter backend, mixed ingress @ port 1080
+    image: ghcr.io/quackerd/singbox-filter:latest # singbox filter backend, mixed ingress @ port 1080
                                           # see https://git.quacker.org/d/singbox-filter
     environment:
       BLOCK_CN: "true"
