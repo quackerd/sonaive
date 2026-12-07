@@ -11,19 +11,19 @@ on:
       - "LICENSE"
 
   schedule:
-    # Every Sunday at 00:00 UTC
-    - cron: "0 0 * * 0"
+    # Every Saturday at 00:00
+    - cron: "0 0 * * 6"
 
   workflow_dispatch:
 
 env:
-  REGISTRY: docker.io/quackerd
+  REGISTRY: ghcr.io/quackerd
 
 jobs:
   docker:
     runs-on: linux-amd64
     container:
-      image: docker:27-cli
+      image: docker:cli
 
     steps:
       - name: Install Node and Docker CLI
@@ -37,7 +37,7 @@ jobs:
                       docker-cli \
                       docker-cli-buildx
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set image name and date tag
         id: vars
@@ -50,15 +50,15 @@ jobs:
           echo "image=${REGISTRY}/${name}" >> "$GITHUB_OUTPUT"
           echo "date_tag=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
 
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with:
-          registry: docker.io
+          registry: ghcr.io
           username: ${{ secrets.REGISTRY_USER }}
           password: ${{ secrets.REGISTRY_TOKEN }}
 
 
       - name: Build and Publish
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
